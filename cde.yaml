@@ -1,0 +1,105 @@
+schema_version: 1
+id: genes-to-protein
+name: Genes 2 Proteins CDE
+tagline: Broad G2P Portal — map genes, isoforms, 3D structures, and residue-level protein features
+description: >-
+  A Genomics 2 Proteins (G2P) Portal environment for CDE Workbench: runnable
+  Python scripts powered by g2papi and the G2P REST API to map genes to
+  transcripts, isoforms, PDB/AlphaFold structures, residue-level structural and
+  PTM annotations, and isoform sequence alignments.
+domain: Genomics & Structural Biology
+owner_email: chelsea@broadinstitute.org
+hue: 210
+repository:
+  url: https://github.com/broadinstitute/cde-genes-to-protein
+  manifest_path: cde.yaml
+  default_ref: main
+vm:
+  image: wkvmzi77krww8cmeg9ac:faae3b6a-1cf6-462c-8cba-bc9f705fe556
+  cpu: 2
+  memory_gb: 8
+  disk_gb: 50
+skills:
+  - name: explore-g2p
+    description: >-
+      Use when the user asks to query the Broad Genomics 2 Proteins (G2P)
+      portal, map genes to isoforms or 3D structures, inspect residue-level
+      protein features, align isoforms, or plot protein feature landscapes.
+    content: |-
+      # Explore Genomics 2 Proteins (G2P)
+
+      1. Code lives in `~/workspace/cde-genes-to-protein` under `scripts/`.
+      2. Prefer running the existing `uv run scripts/*.py` tools before writing
+         ad-hoc API calls:
+         - `scripts/map_gene_structures.py --gene <GENE> --uniprot <ID>`
+         - `scripts/summarize_protein_features.py --gene <GENE> --uniprot <ID> [--residues START-END]`
+         - `scripts/compare_isoforms.py --gene <GENE> --canonical <ISO1> --alt <ISO2>`
+         - `scripts/plot_protein_landscape.py --gene <GENE> --uniprot <ID>`
+      3. Always confirm the UniProt isoform (canonical vs. alternative) and
+         1-based residue coordinates (`residueId`) when interpreting variants.
+      4. Save every generated table, report, and figure under `~/experiments`.
+prompt:
+  system: |-
+    The code is in `~/workspace/cde-genes-to-protein`.
+    Prefer running `uv run scripts/*.py` against the Broad G2P Portal API
+    (https://g2p.broadinstitute.org/api-docs/).
+    Save every generated figure, table, and report to `~/experiments`.
+  suggested:
+    - id: map-gene-structures
+      label: Map BRCA1 to 3D structures
+      prompt: >-
+        Fetch the gene-transcript-isoform-structure map for BRCA1 (P38398)
+        using scripts/map_gene_structures.py, list the UniProt isoforms and
+        available PDB structures, and save the table under ~/experiments.
+    - id: summarize-tp53-features
+      label: Summarize TP53 protein features
+      prompt: >-
+        Run scripts/summarize_protein_features.py for TP53 (P04637) to summarize
+        its UniProt domains, active/binding sites, secondary structure
+        breakdown, and AlphaFold pLDDT confidence, saving the summary under
+        ~/experiments.
+    - id: inspect-braf-v600
+      label: Annotate BRAF V600 region
+      prompt: >-
+        Query BRAF (P15056) residues 595-605 using
+        scripts/summarize_protein_features.py --residues 595-605 and report
+        secondary structure, accessible surface area, pLDDT, PTMs, and
+        druggability/binding pocket annotations.
+    - id: compare-tp53-isoforms
+      label: Compare TP53 isoforms
+      prompt: >-
+        Align canonical TP53 (P04637-1) against alternative isoform P04637-2
+        using scripts/compare_isoforms.py and summarize conserved vs. divergent
+        regions.
+    - id: plot-egfr-landscape
+      label: Plot EGFR protein landscape
+      prompt: >-
+        Plot the residue-by-residue landscape of EGFR (P00533) — AlphaFold
+        pLDDT, UniProt domains, PTM sites, and binding pockets — using
+        scripts/plot_protein_landscape.py and save the figure under
+        ~/experiments.
+resources:
+  - id: g2p-portal
+    kind: url
+    title: Genomics 2 Proteins Portal
+    description: Interactive Broad Institute portal linking genetic variants to protein sequences and 3D structures.
+    href: https://g2p.broadinstitute.org/
+  - id: g2p-api-docs
+    kind: url
+    title: G2P API Swagger Docs
+    description: REST API documentation for gene-structure maps, protein features, and isoform alignments.
+    href: https://g2p.broadinstitute.org/api-docs/
+  - id: g2papi
+    kind: github
+    title: g2papi Python Client
+    description: Official Broad Institute Python client for the G2P Portal API.
+    href: https://github.com/broadinstitute/g2papi
+  - id: github
+    kind: github
+    title: Genes 2 Proteins CDE (GitHub)
+    description: Starter scripts and cde.yaml for querying G2P in CDE Workbench.
+    href: https://github.com/broadinstitute/cde-genes-to-protein
+  - id: skills
+    kind: skill
+    title: Explore G2P
+    description: How to run the G2P scripts and save outputs to ~/experiments.
