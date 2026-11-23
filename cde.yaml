@@ -8,7 +8,7 @@ description: >-
   transcripts, isoforms, PDB/AlphaFold structures, residue-level structural and
   PTM annotations, and isoform sequence alignments.
 domain: Genomics & Structural Biology
-owner_email: chelsea@broadinstitute.org
+owner_email: jkitonyo@broadinstitute.org
 hue: 210
 repository:
   url: https://github.com/broadinstitute/cde-genes-to-protein
