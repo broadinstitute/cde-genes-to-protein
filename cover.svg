@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" role="img" aria-labelledby="title description">
+  <title id="title">Genes 2 Proteins CDE cover</title>
+  <desc id="description">Calm blue concentric rings on a pale background representing gene-to-protein structure mapping.</desc>
+  <rect width="640" height="320" fill="hsl(210 30% 96%)"/>
+  <g fill="none" stroke="hsl(210 48% 42%)" stroke-width="1.25" opacity="0.45">
+    <circle cx="496" cy="196" r="34"/>
+    <circle cx="496" cy="196" r="68"/>
+    <circle cx="496" cy="196" r="102"/>
+    <circle cx="496" cy="196" r="136"/>
+    <circle cx="496" cy="196" r="170"/>
+    <circle cx="496" cy="196" r="204"/>
+    <circle cx="496" cy="196" r="238"/>
+    <circle cx="496" cy="196" r="272"/>
+    <circle cx="496" cy="196" r="306"/>
+  </g>
+</svg>
